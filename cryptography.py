@@ -8,10 +8,12 @@
 import sys
 import help as help
 import xor as xor
+import error_handling as error_handling
 
 if __name__ == "__main__":
     if (sys.argv[1] == "--help") :
         help.print_help()
     if (sys.argv[1] == "-xor") :
+        error_handling.xor_error_handling(sys.argv[4], sys.argv[5]) # /!\ args should not be used like this
         result = xor.xor_hex_strings(sys.argv[4], sys.argv[5]) # /!\ args should not be used like this
     print(result) # /!\ result should not be used like this
