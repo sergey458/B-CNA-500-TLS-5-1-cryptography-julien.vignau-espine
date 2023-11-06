@@ -6,7 +6,8 @@
 ##
 
 import sys
+import help as help
 
 if __name__ == "__main__":
-    if (sys.argv[1] == "xor") :
-        print("xor")
+    if (sys.argv[1] == "--help") :
+        help.print_help()
