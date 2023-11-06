@@ -52,11 +52,12 @@ def xor_hex_strings(hex_string1, hex_string2):
     xor_result = int_val1 ^ int_val2
     return format(xor_result, 'x')
 
-message = "68656c6c6f20776f726c64"
-key = "7665727920736563726574"
+def debug_demo():
+    message = "68656c6c6f20776f726c64"
+    key = "7665727920736563726574"
 
-ciphered = xor_hex_strings(message, key)
-print(ciphered)
+    ciphered = xor_hex_strings(message, key)
+    print(ciphered)
 
-deciphered = xor_hex_strings(ciphered, key)
-print(deciphered)
+    deciphered = xor_hex_strings(ciphered, key)
+    print(deciphered)
