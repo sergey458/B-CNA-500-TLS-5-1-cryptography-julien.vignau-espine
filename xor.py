@@ -53,6 +53,8 @@ def xor_hex_strings(hex_string1, hex_string2):
     return format(xor_result, 'x')
 
 def debug_demo():
+    """demo of the xor algorithm
+    """
     message = "68656c6c6f20776f726c64"
     key = "7665727920736563726574"
 
