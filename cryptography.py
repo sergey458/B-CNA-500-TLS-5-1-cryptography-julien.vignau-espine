@@ -1,3 +1,4 @@
+#!/usr/bin/python3
 ##
 ## EPITECH PROJECT, 2023
 ## B-CNA-500-TLS-5-1-cryptography-julien.vignau-espine
@@ -7,6 +8,8 @@
 
 import sys
 import help as help
+import xor as xor
+import error_handling as error_handling
 import rsa
 
 def remove_0x_from_hex_value(hexVal):
@@ -21,9 +24,17 @@ def convert_character_list_to_int_list(message, messageInInt):
         messageInInt.append(ord(message[i]))
     return 0
 
-if __name__ == "__main__":
+def main():
     if (sys.argv[1] == "--help") :
         help.print_help()
+    if (sys.argv[1] == "-xor") :
+        message = input()
+        if (sys.argv[3] == "-b"):
+            error_handling.xor_error_handling(message, sys.argv[4]) # /!\ args should not be used like this
+            result = xor.xor_hex_strings(message, sys.argv[4]) # /!\ args should not be used like this
+        else:
+            result = xor.xor_hex_strings(message, sys.argv[3]) # /!\ args should not be used like this
+        print(result) # /!\ result should not be used like this
 
     if (len(sys.argv) == 5 and sys.argv[2] == "-g"):
         publicKey = [0, 0]
@@ -62,7 +73,7 @@ if __name__ == "__main__":
         privateKey[0] = int(privateKey[0], 16)
         privateKey[1] = int(privateKey[1], 16)
 
-        cipher = "3479539db92a54e"
+        cipher = "374214daaf4eb45"
         messageInInt = []
         rsa.decrypt(privateKey, cipher, messageInInt)
 
@@ -71,3 +82,4 @@ if __name__ == "__main__":
             message = message + chr(messageInInt[i])
 
         print(message)
+

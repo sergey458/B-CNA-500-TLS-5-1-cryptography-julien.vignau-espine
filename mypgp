@@ -1,0 +1,5 @@
+#!/usr/bin/python3
+
+import cryptography as crypto
+
+crypto.main()
