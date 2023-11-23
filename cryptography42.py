@@ -24,62 +24,69 @@ def convert_character_list_to_int_list(message, messageInInt):
         messageInInt.append(ord(message[i]))
     return 0
 
-def main():
-    if (sys.argv[1] == "--help") :
+def cryptography42(binary_name, flag1, flag2, flag3_key_p, key_q):
+    if (flag1 == "--help") :
         help.print_help()
-    if (sys.argv[1] == "-xor") :
+    if (flag1 == "-xor") :
         message = input()
-        if (sys.argv[3] == "-b"):
-            error_handling.xor_error_handling(message, sys.argv[4]) # /!\ args should not be used like this
-            result = xor.xor_hex_strings(message, sys.argv[4]) # /!\ args should not be used like this
+        if (flag3_key_p == "-b"):
+            error_handling.xor_error_handling(message, key_q)
+            result = xor.xor_hex_strings(message, key_q)
         else:
-            result = xor.xor_hex_strings(message, sys.argv[3]) # /!\ args should not be used like this
-        print(result) # /!\ result should not be used like this
+            result = xor.xor_hex_strings(message, flag3_key_p)
+        print(result)
 
-    if (len(sys.argv) == 5 and sys.argv[2] == "-g"):
+    if (flag1 == "-rsa" and flag2 == "-g"):
         publicKey = [0, 0]
         privateKey = [0, 0]
         P = "0"
         Q = "0"
-        P = sys.argv[3]
-        Q = sys.argv[4]
+        P = flag3_key_p
+        Q = key_q
 
         rsa.generate_keys(publicKey, privateKey, int(P, 16), int(Q, 16))
 
         print(f"public key: {remove_0x_from_hex_value(hex(publicKey[0]))}-{remove_0x_from_hex_value(hex(publicKey[1]))}")
         print(f"private key: {remove_0x_from_hex_value(hex(privateKey[0]))}-{remove_0x_from_hex_value(hex(privateKey[1]))}")
 
-    if (len(sys.argv) == 4 and sys.argv[2] == "-c"):
-        KEY = sys.argv[3]
+    if (flag1 == "-rsa" and flag2 == "-c"):
+        KEY = flag3_key_p
         publicKey = KEY.split("-")
         publicKey[0] = int(publicKey[0], 16)
         publicKey[1] = int(publicKey[1], 16)
 
-        message = "!9~"
+        message = input() # hex
         messageInInt = []
-        convert_character_list_to_int_list(message, messageInInt)
+        convert_character_list_to_int_list(message, messageInInt) # hex => A[int]
         cipherInInt = []
         cipher = ""
-        rsa.encrypt(publicKey, messageInInt, cipherInInt)
+        rsa.encrypt(publicKey, messageInInt, cipherInInt) # A[int] => B[int]
 
         for i in range(len(cipherInInt)):
-            cipher = cipher + (remove_0x_from_hex_value(hex(cipherInInt[i])))
+            cipher = cipher + (remove_0x_from_hex_value(hex(cipherInInt[i]))) # B[int] => hex
 
         print(cipher)
 
-    if (len(sys.argv) == 4 and sys.argv[2] == "-d"):
-        KEY = sys.argv[3]
+    if (flag1 == "-rsa" and flag2 == "-d"):
+        KEY = flag3_key_p
         privateKey = KEY.split("-")
         privateKey[0] = int(privateKey[0], 16)
         privateKey[1] = int(privateKey[1], 16)
 
-        cipher = "374214daaf4eb45"
+        cipher = input() # hex
         messageInInt = []
-        rsa.decrypt(privateKey, cipher, messageInInt)
+        rsa.decrypt(privateKey, cipher, messageInInt) # hex => B[int] => A[int]
 
         message = ""
         for i in range(len(messageInInt)):
-            message = message + chr(messageInInt[i])
+            message = message + chr(messageInInt[i]) # A[int] => hex
 
         print(message)
 
+def main():
+    args = ["", "", "", "", ""]
+    #xor_error_handling(message, key)
+    for i in range(len(sys.argv)):
+        args[i] = sys.argv[i]
+        print("@", i, "=", args[i])
+    cryptography42(args[0], args[1], args[2], args[3], args[4])
