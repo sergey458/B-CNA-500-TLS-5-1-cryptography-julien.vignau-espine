@@ -71,8 +71,8 @@ def generate_keys(publicKey, privateKey, P, Q):
     if (P != 0 and Q != 0):
         p_and_q[0] = P
         p_and_q[1] = Q
-
-    choose_2_random_large_prime_numbers(p_and_q)
+    else:
+        choose_2_random_large_prime_numbers(p_and_q)
     n = p_and_q[0] * p_and_q[1]
     _lambda = lcm(p_and_q[0] - 1, p_and_q[1] - 1)
     e = choose_1_random_integer_comprime_with_lambda(_lambda)
@@ -92,7 +92,7 @@ def encrypt(publicKey, messageInInt, cipherInInt):
 def decrypt(privateKey, cipher, messageInInt):
     start = 0
     for i in range(1, len(cipher) + 1):
-        if (0 <= pow(int(cipher[start:i], 16), privateKey[0]) % privateKey[1] <= 127):
+        if (32 <= pow(int(cipher[start:i], 16), privateKey[0]) % privateKey[1] <= 126):
             messageInInt.append(pow(int(cipher[start:i], 16), privateKey[0]) % privateKey[1])
             start = i
     return 0
