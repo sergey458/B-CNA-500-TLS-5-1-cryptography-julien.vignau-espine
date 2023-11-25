@@ -88,5 +88,5 @@ def main():
     #xor_error_handling(message, key)
     for i in range(len(sys.argv)):
         args[i] = sys.argv[i]
-        print("@", i, "=", args[i])
+        #print("@", i, "=", args[i])
     cryptography42(args[0], args[1], args[2], args[3], args[4])

@@ -5,20 +5,22 @@ import subprocess
 class TestStringMethods(unittest.TestCase):
 
     def test_epitech_subject(self):
-        # cryptography42.cryptography42("pas besoin", "-rsa", "-c", "0101-19bb", "")
-        # print("a2")
-        # crypted = input()
-        subprocess.run(["echo", "sergey", ">", "sergey"], stdout=subprocess.PIPE, text=True)
-        print("#")
-        subprocess.run(["./mypgp"], text=True, input="-rsa -c 0101-19bb")
-        print("#")
-        subprocess.run(["cat", "message", "|", "./mypgp", "-rsa", "-c", "0101-19bb", ">", "ciphered"])
-        subprocess.run(["cat", "ciphered", "|", "./mypgp", "-rsa", "-c", "0101-19bb", ">", "deciphered"])
-        # cryptography42.cryptography42("pas besoin", "-rsa", "-d", "9d5b-19bb", "")
-
-        # print(crypted)
-        # decrypted = input()
-        #self.assertEqual(decrypted, "a2")
+        result = ""
+        subprocess.run('echo "2a" > message2002', shell=True, text=True)
+        subprocess.run('cat message2002 | ./mypgp -rsa -c d0f-bb19 > ciphered2002', shell=True, text=True)
+        subprocess.run('cat ciphered2002 | ./mypgp -rsa -d 29fb-bb19 > result2002', shell=True, text=True)
+        f = open("result2002", "r")
+        result = f.read()
+        result = result[0:len(result) - 1]
+        f.close()
+        subprocess.run('rm message2002', shell=True, text=True)
+        subprocess.run('rm ciphered2002', shell=True, text=True)
+        subprocess.run('rm result2002', shell=True, text=True)
+        errorM = ""
+        self.assertEqual(result, "2a", errorM)
+        print()
+        print("Epitech subject test: Success")
+        print()
 
 if __name__ == '__main__':
     unittest.main()
