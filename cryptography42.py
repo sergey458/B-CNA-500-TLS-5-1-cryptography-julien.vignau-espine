@@ -10,7 +10,16 @@ import sys
 import help as help
 import xor as xor
 import error_handling as error_handling
+import pgp
 import rsa
+import string
+import random
+from random import randint
+
+def choose_1_random_large_numbers():
+    n = 0
+    n = randint(6000, 60000)
+    return n
 
 def remove_0x_from_hex_value(hexVal):
     strHexVal1 = ""
@@ -83,6 +92,54 @@ def cryptography42(binary_name, flag1, flag2, flag3_key_p, key_q):
         for i in range(len(messageInInt)):
             message = message + chr(messageInInt[i]) # A[int] => hex
 
+        print(message)
+
+    if (flag1 == "-pgp" and flag2 == "-c"):
+        KEY = flag3_key_p
+        publicKey = KEY.split("-")
+        publicKey[0] = int(publicKey[0], 16)
+        publicKey[1] = int(publicKey[1], 16)
+
+        message = input()
+        sKey = choose_1_random_large_numbers()
+        messageInInt = []
+        convert_character_list_to_int_list(message, messageInInt)
+        cipherInInt = []
+        pgp.encrypt(sKey, messageInInt, cipherInInt)
+
+        sKeyInInt = []
+        convert_character_list_to_int_list(str(sKey), sKeyInInt)
+        sKeyCipheredInInt = []
+        rsa.encrypt(publicKey, sKeyInInt, sKeyCipheredInInt) 
+
+        cipher = ""
+        for i in range(len(sKeyCipheredInInt)):
+            cipher = cipher + (remove_0x_from_hex_value(hex(sKeyCipheredInInt[i])))
+        for i in range(len(cipherInInt)):
+            cipher = cipher + (remove_0x_from_hex_value(hex(cipherInInt[i])))
+
+        print(cipher)
+
+    if (flag1 == "-pgp" and flag2 == "-d"):
+        KEY = flag3_key_p
+        privateKey = KEY.split("-")
+        privateKey[0] = int(privateKey[0], 16)
+        privateKey[1] = int(privateKey[1], 16)
+
+        cipher = input()
+        sKeyInInt = []
+        cipher = rsa.decrypt_symmetric_key(privateKey, cipher, sKeyInInt)
+
+        sKey = ""
+        for i in range(len(sKeyInInt)):
+            sKey = sKey + chr(sKeyInInt[i])
+
+        messageInInt = []
+        pgp.decrypt(int(sKey), cipher, messageInInt)
+
+        message = ""
+        for i in range(len(messageInInt)):
+            message = message + chr(messageInInt[i])
         print(message)
 
 def main():

@@ -12,7 +12,7 @@ def generate_random_string():
     characters = string.ascii_letters + string.digits + string.punctuation
     for i in range(length):
         randomC = random.choice(characters)
-        if randomC != '"' and randomC != "'" and randomC != "`" and randomC != "\\" and randomC != "$":
+        if (randomC != '"' and randomC != "'" and randomC != "`" and randomC != "\\" and randomC != "$"):
             randomStr = randomStr + randomC
         else:
             i-=1

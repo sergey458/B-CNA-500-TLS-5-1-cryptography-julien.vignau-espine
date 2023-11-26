@@ -91,8 +91,23 @@ def encrypt(publicKey, messageInInt, cipherInInt):
 
 def decrypt(privateKey, cipher, messageInInt):
     start = 0
+    character = 0
     for i in range(1, len(cipher) + 1):
-        if (32 <= pow(int(cipher[start:i], 16), privateKey[0]) % privateKey[1] <= 126):
-            messageInInt.append(pow(int(cipher[start:i], 16), privateKey[0]) % privateKey[1])
+        character = pow(int(cipher[start:i], 16), privateKey[0]) % privateKey[1]
+        if (32 <= character <= 126):
+            messageInInt.append(character)
             start = i
     return 0
+
+def decrypt_symmetric_key(privateKey, cipher, sKeyInInt):
+    start = 0
+    character = 0
+    for i in range(1, len(cipher) + 1):
+        character = pow(int(cipher[start:i], 16), privateKey[0]) % privateKey[1]
+        if (32 <= character <= 126):
+            sKeyInInt.append(character)
+        if (len(sKeyInInt) >= 9):
+            break
+        if (32 <= character <= 126):
+            start = i
+    return cipher[start:]
