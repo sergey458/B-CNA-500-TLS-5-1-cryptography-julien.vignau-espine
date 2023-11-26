@@ -41,8 +41,10 @@ def cryptography42(binary_name, flag1, flag2, flag3_key_p, key_q):
         privateKey = [0, 0]
         P = "0"
         Q = "0"
-        P = flag3_key_p
-        Q = key_q
+        if (flag3_key_p != ""):
+            P = flag3_key_p
+        if (key_q != ""): 
+            Q = key_q
 
         rsa.generate_keys(publicKey, privateKey, int(P, 16), int(Q, 16))
 
@@ -88,5 +90,4 @@ def main():
     #xor_error_handling(message, key)
     for i in range(len(sys.argv)):
         args[i] = sys.argv[i]
-        #print("@", i, "=", args[i])
     cryptography42(args[0], args[1], args[2], args[3], args[4])
